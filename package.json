@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "serve": "npm run build && npm start",
-    "postinstall": "npx patch-package"
+    "postinstall": "npx patch-package" // don't forget to add this line for patch applying
   },
   "dependencies": {
     "@codemirror/lang-html": "^6.4.9",
