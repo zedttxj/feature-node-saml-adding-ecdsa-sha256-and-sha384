@@ -1,3 +1,131 @@
+diff --git a/node_modules/xml-crypto/lib/hash-algorithms.d.ts b/node_modules/xml-crypto/lib/hash-algorithms.d.ts
+index d57d02b..ee51c8b 100644
+--- a/node_modules/xml-crypto/lib/hash-algorithms.d.ts
++++ b/node_modules/xml-crypto/lib/hash-algorithms.d.ts
+@@ -1,13 +1,17 @@
+ import type { HashAlgorithm } from "./types";
+ export declare class Sha1 implements HashAlgorithm {
+-    getHash: (xml: any) => string;
+-    getAlgorithmName: () => string;
++  getHash: (xml: any) => string;
++  getAlgorithmName: () => string;
+ }
+ export declare class Sha256 implements HashAlgorithm {
+-    getHash: (xml: any) => string;
+-    getAlgorithmName: () => string;
++  getHash: (xml: any) => string;
++  getAlgorithmName: () => string;
++}
++export declare class Sha384 implements HashAlgorithm {
++  getHash: (xml: any) => string;
++  getAlgorithmName: () => string;
+ }
+ export declare class Sha512 implements HashAlgorithm {
+-    getHash: (xml: any) => string;
+-    getAlgorithmName: () => string;
++  getHash: (xml: any) => string;
++  getAlgorithmName: () => string;
+ }
+diff --git a/node_modules/xml-crypto/lib/hash-algorithms.js b/node_modules/xml-crypto/lib/hash-algorithms.js
+index 3127397..23bc502 100644
+--- a/node_modules/xml-crypto/lib/hash-algorithms.js
++++ b/node_modules/xml-crypto/lib/hash-algorithms.js
+@@ -1,47 +1,61 @@
+ "use strict";
+ Object.defineProperty(exports, "__esModule", { value: true });
+-exports.Sha512 = exports.Sha256 = exports.Sha1 = void 0;
++exports.Sha512 = exports.Sha384 = exports.Sha256 = exports.Sha1 = void 0;
+ const crypto = require("crypto");
+ class Sha1 {
+-    constructor() {
+-        this.getHash = function (xml) {
+-            const shasum = crypto.createHash("sha1");
+-            shasum.update(xml, "utf8");
+-            const res = shasum.digest("base64");
+-            return res;
+-        };
+-        this.getAlgorithmName = function () {
+-            return "http://www.w3.org/2000/09/xmldsig#sha1";
+-        };
+-    }
++  constructor() {
++    this.getHash = function(xml) {
++      const shasum = crypto.createHash("sha1");
++      shasum.update(xml, "utf8");
++      const res = shasum.digest("base64");
++      return res;
++    };
++    this.getAlgorithmName = function() {
++      return "http://www.w3.org/2000/09/xmldsig#sha1";
++    };
++  }
+ }
+ exports.Sha1 = Sha1;
+ class Sha256 {
+-    constructor() {
+-        this.getHash = function (xml) {
+-            const shasum = crypto.createHash("sha256");
+-            shasum.update(xml, "utf8");
+-            const res = shasum.digest("base64");
+-            return res;
+-        };
+-        this.getAlgorithmName = function () {
+-            return "http://www.w3.org/2001/04/xmlenc#sha256";
+-        };
+-    }
++  constructor() {
++    this.getHash = function(xml) {
++      const shasum = crypto.createHash("sha256");
++      shasum.update(xml, "utf8");
++      const res = shasum.digest("base64");
++      return res;
++    };
++    this.getAlgorithmName = function() {
++      return "http://www.w3.org/2001/04/xmlenc#sha256";
++    };
++  }
+ }
+ exports.Sha256 = Sha256;
++class Sha384 {
++  constructor() {
++    this.getHash = function(xml) {
++      const shasum = crypto.createHash("sha384");
++      shasum.update(xml, "utf8");
++      const res = shasum.digest("base64");
++      return res;
++    };
++    this.getAlgorithmName = function() {
++      return "http://www.w3.org/2001/04/xmldsig-more#sha384";
++    };
++  }
++}
++exports.Sha384 = Sha384;
+ class Sha512 {
+-    constructor() {
+-        this.getHash = function (xml) {
+-            const shasum = crypto.createHash("sha512");
+-            shasum.update(xml, "utf8");
+-            const res = shasum.digest("base64");
+-            return res;
+-        };
+-        this.getAlgorithmName = function () {
+-            return "http://www.w3.org/2001/04/xmlenc#sha512";
+-        };
+-    }
++  constructor() {
++    this.getHash = function(xml) {
++      const shasum = crypto.createHash("sha512");
++      shasum.update(xml, "utf8");
++      const res = shasum.digest("base64");
++      return res;
++    };
++    this.getAlgorithmName = function() {
++      return "http://www.w3.org/2001/04/xmlenc#sha512";
++    };
++  }
+ }
+ exports.Sha512 = Sha512;
+ //# sourceMappingURL=hash-algorithms.js.map
 diff --git a/node_modules/xml-crypto/lib/signature-algorithms.d.ts b/node_modules/xml-crypto/lib/signature-algorithms.d.ts
 index bdaa57e..3895a3f 100644
 --- a/node_modules/xml-crypto/lib/signature-algorithms.d.ts
@@ -2132,14 +2260,16 @@ index fc557be..9f68a4c 100644
  SignedXml.noop = () => null;
  //# sourceMappingURL=signed-xml.js.map
 diff --git a/node_modules/xml-crypto/lib/types.d.ts b/node_modules/xml-crypto/lib/types.d.ts
-index 0eeb999..f38d8f3 100644
+index 0eeb999..8b36820 100644
 --- a/node_modules/xml-crypto/lib/types.d.ts
 +++ b/node_modules/xml-crypto/lib/types.d.ts
-@@ -4,49 +4,50 @@ export type ErrorFirstCallback<T> = (err: Error | null, result?: T) => void;
+@@ -3,50 +3,51 @@ import * as crypto from "crypto";
+ export type ErrorFirstCallback<T> = (err: Error | null, result?: T) => void;
  export type CanonicalizationAlgorithmType = "http://www.w3.org/TR/2001/REC-xml-c14n-20010315" | "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments" | "http://www.w3.org/2001/10/xml-exc-c14n#" | "http://www.w3.org/2001/10/xml-exc-c14n#WithComments" | string;
  export type CanonicalizationOrTransformAlgorithmType = CanonicalizationAlgorithmType | "http://www.w3.org/2000/09/xmldsig#enveloped-signature";
- export type HashAlgorithmType = "http://www.w3.org/2000/09/xmldsig#sha1" | "http://www.w3.org/2001/04/xmlenc#sha256" | "http://www.w3.org/2001/04/xmlenc#sha512" | string;
+-export type HashAlgorithmType = "http://www.w3.org/2000/09/xmldsig#sha1" | "http://www.w3.org/2001/04/xmlenc#sha256" | "http://www.w3.org/2001/04/xmlenc#sha512" | string;
 -export type SignatureAlgorithmType = "http://www.w3.org/2000/09/xmldsig#rsa-sha1" | "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" | "http://www.w3.org/2001/04/xmldsig-more#rsa-sha512" | "http://www.w3.org/2000/09/xmldsig#hmac-sha1" | string;
++export type HashAlgorithmType = "http://www.w3.org/2000/09/xmldsig#sha1" | "http://www.w3.org/2001/04/xmlenc#sha256" | "http://www.w3.org/2001/04/xmlenc#sha512" | "http://www.w3.org/2001/04/xmldsig-more#sha384" | string;
 +// we forgot to add type
 +export type SignatureAlgorithmType = "http://www.w3.org/2000/09/xmldsig#rsa-sha1" | "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256" | "http://www.w3.org/2001/04/xmldsig-more#rsa-sha512" | "http://www.w3.org/2000/09/xmldsig#hmac-sha1" | "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384" | string;
  /**
